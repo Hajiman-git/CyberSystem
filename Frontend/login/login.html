@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Вход | CyberSystem</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>CyberSystem</h1>
+            <p>Вход в аккаунт</p>
+        </header>
+
+        <div class="login-card">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login">Логин, Email или Телефон *</label>
+                    <input type="text" id="login" name="login" 
+                           placeholder="Login or Email or Phone" 
+                           autocomplete="username"
+                           required>
+                    <small class="hint">Введите логин, email или номер телефона</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" 
+                               placeholder="••••••••" 
+                               autocomplete="current-password"
+                               required>
+                        <button type="button" class="toggle-password" data-target="password">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <small class="hint">Введите пароль</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe"> 
+                            <span>Запомнить меня</span>
+                        </label>
+                    </div>
+                    <div class="form-group forgot-link">
+                        <a href="#" id="forgotPasswordLink">Забыли пароль?</a>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">
+                        <span>Войти</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+
+                <div class="divider">
+                    <span>или</span>
+                </div>
+
+                <div class="button-group secondary">
+                    <button type="button" class="btn-submit secondary-btn" id="codeLoginBtn">
+                        <span>Войти по коду</span>
+                        <span class="btn-arrow"></span>
+                    </button>
+                </div>
+
+                <div class="register-link">
+                    <p>Нет аккаунта? <a href="../registration/register.html">Зарегистрироваться</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="codeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход по коду</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="codeLoginInput">Email или телефон</label>
+                    <input type="text" id="codeLoginInput" 
+                           placeholder="example@mail.com  или  +7 999 999 99 99">
+                    <small class="hint">На указанный email/телефон придет код подтверждения</small>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-submit" id="sendCodeBtn">
+                        <span>Отправить код</span>
+                        <span class="btn-arrow"></span>
+                    </button>
+                </div>
+                
+                <div id="codeVerificationBlock" style="display: none;">
+                    <div class="form-group">
+                        <label for="verificationCode">Код подтверждения</label>
+                        <input type="text" id="verificationCode" 
+                               placeholder="Введите код из сообщения">
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-submit" id="verifyCodeBtn">
+                            <span>Подтвердить</span>
+                            <span class="btn-arrow">✓</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-div">
+            <p>© 2026 CyberSystem. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="login.js"></script>
+</body>
+</html>

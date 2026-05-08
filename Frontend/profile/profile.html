@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль | CyberSystem</title>
+    <link rel="stylesheet" href="../home.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/">CyberSystem</a>
+            </div>
+            
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/" class="nav-link">Товары</a></li>
+                    <li><a href="/digital" class="nav-link">Цифровые товары</a></li>
+                    <li><a href="/jobs" class="nav-link">Вакансии</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="action-btn favorites-btn" id="favoritesBtn" title="Избранное">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="badge" id="favoritesCount">0</span>
+                </button>
+                
+                <button class="action-btn cart-btn" id="cartBtn" title="Корзина">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                
+                <div class="user-menu" id="userMenu">
+                    <button class="user-avatar-btn" id="userAvatarBtn">
+                        <span class="avatar-placeholder" id="userAvatarPlaceholder"></span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <span id="userNameDisplay"></span>
+                            <span class="user-type-badge" id="userTypeBadge"></span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="/profile/profile.html" class="active">Профиль</a></li>
+                            <li><a href="/orders/orders.html">Мои заказы</a></li>
+                            <li><a href="#" id="logoutBtn">Выйти</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="profile-container">
+            
+            <aside class="profile-sidebar">
+                <div class="profile-avatar">
+                    <div class="avatar-large" id="profileAvatar"></div>
+                    <h3 id="profileName"></h3>
+                    <p class="profile-type" id="profileType"></p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="profileRating">0</span>
+                            <span class="stat-label">Рейтинг</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="profileDeals">0</span>
+                            <span class="stat-label">Сделок</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="profile-nav">
+                    <button class="profile-nav-btn active" data-tab="products">Мои товары</button>
+                    <button class="profile-nav-btn" data-tab="add">Добавить товар</button>
+                    <button class="profile-nav-btn" data-tab="settings">Настройки</button>
+                </nav>
+            </aside>
+            
+            <div class="profile-content">
+                
+                <div class="profile-tab active" id="tab-products">
+                    <div class="tab-header">
+                        <h2>Мои товары</h2>
+                        <button class="btn-add-product" id="addProductBtn">+ Добавить товар</button>
+                    </div>
+                    <div class="products-list" id="myProductsList">
+                        <div class="loading-spinner">Загрузка...</div>
+                    </div>
+                </div>
+                
+                <div class="profile-tab" id="tab-add">
+                    <h2>Добавление товара</h2>
+                    <form id="addProductForm" class="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Название товара *</label>
+                                <input type="text" id="productTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Цена *</label>
+                                <input type="number" id="productPrice" step="1000" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Бренд *</label>
+                                <select id="productBrandId" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Категория *</label>
+                                <select id="productCategoryId" required></select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Состояние *</label>
+                                <select id="productCondition" required>
+                                    <option value="new">Новый</option>
+                                    <option value="like_new">Как новый</option>
+                                    <option value="good">Хорошее</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Год выпуска</label>
+                                <input type="number" id="productYear" placeholder="2026">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Гарантия (мес.)</label>
+                                <input type="number" id="productWarranty" value="12">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="productDescription" rows="4" placeholder="Подробное описание товара..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ссылки на фото (через запятую)</label>
+                            <input type="text" id="productImages" placeholder="https://example.com/photo1.jpg, https://example.com/photo2.jpg">
+                        </div>
+                        
+                        <h3>Характеристики (опционально)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ОЗУ (ГБ)</label>
+                                <input type="number" id="specRam">
+                            </div>
+                            <div class="form-group">
+                                <label>Память (ГБ)</label>
+                                <input type="number" id="specStorage">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Цвет</label>
+                                <input type="text" id="specColor">
+                            </div>
+                            <div class="form-group">
+                                <label>Процессор</label>
+                                <input type="text" id="specProcessor">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Диагональ экрана (дюймы)</label>
+                                <input type="number" id="specScreen" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Батарея (мАч)</label>
+                                <input type="number" id="specBattery">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">Добавить товар</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="profile-tab" id="tab-settings">
+                    <h2>Настройки профиля</h2>
+                    <form id="settingsForm" class="settings-form">
+                        <div class="form-group">
+                            <label>Имя пользователя</label>
+                            <input type="text" id="settingsUsername" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="settingsEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" id="settingsPhone">
+                        </div>
+                        <div class="form-group">
+                            <label>О себе</label>
+                            <textarea id="settingsBio" rows="4" placeholder="Расскажите о себе..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">Сохранить изменения</button>
+                        </div>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="editProductModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Редактирование товара</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProductForm" class="product-form">
+                    <input type="hidden" id="editProductId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Название товара *</label>
+                            <input type="text" id="editProductTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Цена *</label>
+                            <input type="number" id="editProductPrice" step="1000" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Бренд *</label>
+                            <select id="editProductBrandId" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Категория *</label>
+                            <select id="editProductCategoryId" required></select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Состояние *</label>
+                            <select id="editProductCondition" required>
+                                <option value="new">Новый</option>
+                                <option value="like_new">Как новый</option>
+                                <option value="good">Хорошее</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Год выпуска</label>
+                            <input type="number" id="editProductYear">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Описание</label>
+                        <textarea id="editProductDescription" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ссылки на фото (через запятую)</label>
+                        <input type="text" id="editProductImages">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Сохранить изменения</button>
+                        <button type="button" class="btn-delete" id="deleteProductBtn">Удалить товар</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">CyberSystem</div>
+                <p class="footer-description">Цифровая экосистема для покупки и продажи техники и цифровых товаров.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="/">Товары</a></li>
+                    <li><a href="/digital">Цифровые товары</a></li>
+                    <li><a href="/jobs">Вакансии</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>О нас</h4>
+                <ul>
+                    <li><a href="#">О проекте</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Правила</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul>
+                    <li>support@cybersystem.ru</li>
+                    <li>+7 800 123-45-67</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CyberSystem. Все права защищены.</p>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

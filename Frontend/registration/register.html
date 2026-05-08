@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Регистрация | CyberSystem</title>
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>CyberSystem</h1>
+            <p>Регистрация аккаунта</p>
+        </header>
+
+        <div class="registration-card">
+            <form id="registerForm" action="/api/auth/registration" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user_name">Логин *</label>
+                        <input type="text" id="user_name" name="user_name" 
+                               placeholder="ivan_123" 
+                               autocomplete="username"
+                               required>
+                        <small class="hint">Только латиница, цифры, от 3 символов</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" 
+                               placeholder="+7 999 999 99 99" 
+                               required>
+                        <small class="hint">+7 и 10 цифр</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Пароль *</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" 
+                                placeholder="••••••••" 
+                                autocomplete="new-password"
+                                required>
+                            <button type="button" class="toggle-password" data-target="password">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <small class="hint">Минимум 6 символов</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Подтверждение пароля *</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirm_password" name="confirm_password" 
+                                placeholder="••••••••" 
+                                autocomplete="new-password"
+                                required>
+                            <button type="button" class="toggle-password" data-target="confirm_password">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <small class="hint">Введите пароль ещё раз</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="last_name">Фамилия *</label>
+                        <input type="text" id="last_name" name="last_name" 
+                               placeholder="Иванов" 
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="first_name">Имя *</label>
+                        <input type="text" id="first_name" name="first_name" 
+                               placeholder="Иван" 
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="middle_name">Отчество</label>
+                        <input type="text" id="middle_name" name="middle_name" 
+                               placeholder="Иванович">
+                        <small class="hint">Необязательное поле</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" 
+                               placeholder="example@domain.com">
+                        <small class="hint">Необязательно</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user_type">Тип пользователя *</label>
+                        <select id="user_type" name="user_type" required>
+                            <option value="individual">Физическое лицо</option>
+                            <option value="ip">Индивидуальный предприниматель (ИП)</option>
+                            <option value="business">Юридическое лицо</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="innGroup" style="display: none;">
+                        <label for="inn">ИНН</label>
+                        <input type="text" id="inn" name="inn" 
+                               placeholder="123456789012">
+                        <small class="hint">10 или 12 цифр</small>
+                    </div>
+                </div>
+
+                <div class="form-group" id="companyGroup" style="display: none;">
+                    <label for="company_name">Название компании</label>
+                    <input type="text" id="company_name" name="company_name" 
+                           placeholder="ООО Ромашка">
+                </div>
+
+                <div class="form-group">
+                    <label for="date_of_birth">Дата рождения</label>
+                    <div class="date-wrapper">
+                        <input type="text" id="date_of_birth" name="date_of_birth" placeholder="Выберите дату">
+                        <span class="calendar-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    <small class="hint">Необязательно. От 14 лет</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">
+                        <span>Зарегистрироваться</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+
+                <div class="login-link">
+                    <p>Уже есть аккаунт? <a href="../login/login.html">Войти</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-div">
+            <p>© 2026 CyberSystem. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="register.js"></script>
+
+</body>
+</html>
+
